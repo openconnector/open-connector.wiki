@@ -13,4 +13,4 @@
     ####client/server#######    
     port=9998    
 
-2.Create a class which implements TaskProcessor interface
+2.Create a class(such as TaskProcessorImpl) which implements TaskProcessor interface
