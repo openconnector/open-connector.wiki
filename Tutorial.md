@@ -26,3 +26,16 @@
         //		server.close();    
 	        }    
         }    
+
+4.client demo    
+
+    public static void request(){
+	   long start = System.currentTimeMillis();   
+	   for (int i = 0; i < 100; i++) {
+		   byte[] response = Client.send(("this is echo test").getBytes(), 3000);
+		   logger.info(new String(response));
+	   }
+	   logger.info("cost time=" + (System.currentTimeMillis() - start));
+	   //if you want close the client
+	   Client.close();
+    }
