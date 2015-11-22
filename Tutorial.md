@@ -27,7 +27,7 @@
 	        }    
         }    
 
-4.client demo    
+4.client demo  (synchronous)  
 
     public static void request(){
 	   long start = System.currentTimeMillis();   
@@ -39,3 +39,25 @@
 	   //if you want close the client
 	   Client.close();
     }
+
+5.client demo(asynchronous )
+
+    public static void asyncRequest(){
+	   ResponseCallback callback = new ResponseCallback() {
+			public void onSuccess(byte[] request, byte[] buf) {
+				if(buf != null && buf.length > 0){
+					String str = new String(buf);
+					logger.info("This content is receive from server :" + str);
+				}
+			}
+			public void onError(byte[] request) {
+				String str = new String(request);
+				logger.info("error:" + str);
+			}
+	   };
+	   long start = System.currentTimeMillis();
+	   for (int i = 0; i < 10000; i++) {
+		   Client.sendAsync(("this is echo test").getBytes(), 3000, callback);
+	   }
+	  logger.info("###################cost time=" + (System.currentTimeMillis() - start));
+	}
