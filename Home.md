@@ -1,1 +1,1 @@
-Welcome to the open-connector wiki!
+The open-connector is a very simple rpc framework
